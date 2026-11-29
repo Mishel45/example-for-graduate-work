@@ -12,12 +12,15 @@ import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
+import ru.skypro.homework.constant.AppConstants;
 import ru.skypro.homework.dto.Login;
 import ru.skypro.homework.dto.Register;
 import ru.skypro.homework.service.AuthService;
 
+import javax.validation.Valid;
+
 @Slf4j
-@CrossOrigin(value = "http://localhost:3000")
+@CrossOrigin(value = AppConstants.FRONTEND_URL)
 @RestController
 @RequiredArgsConstructor
 @Tag(name = "Авторизация и регистрация")
@@ -31,7 +34,7 @@ public class AuthController {
             @ApiResponse(responseCode = "401", description = "Unauthorized")
     })
     @PostMapping("/login")
-    public ResponseEntity<Void> login(@RequestBody Login login) {
+    public ResponseEntity<Void> login(@Valid @RequestBody Login login) {
         if (authService.login(login.getUsername(), login.getPassword())) {
             return ResponseEntity.ok().build();
         } else {
@@ -45,7 +48,7 @@ public class AuthController {
             @ApiResponse(responseCode = "400", description = "Bad Request")
     })
     @PostMapping("/register")
-    public ResponseEntity<Void> register(@RequestBody Register register) {
+    public ResponseEntity<Void> register(@Valid @RequestBody Register register) {
         if (authService.register(register)) {
             return ResponseEntity.status(HttpStatus.CREATED).build();
         } else {

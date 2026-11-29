@@ -12,12 +12,15 @@ import ru.skypro.homework.entity.UserEntity;
 import ru.skypro.homework.exception.InvalidPasswordException;
 import ru.skypro.homework.repository.UserRepository;
 
+import javax.sql.DataSource;
+
 @Service
 @RequiredArgsConstructor
 public class CustomUserDetailsManager implements UserDetailsManager {
 
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
+    private final DataSource dataSource;
 
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {

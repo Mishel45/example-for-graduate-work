@@ -2,37 +2,40 @@ package ru.skypro.homework.dto;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
+import ru.skypro.homework.constant.AppConstants;
 
-import javax.validation.constraints.*;
+import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.Pattern;
+import javax.validation.constraints.Size;
 
 @Data
 @Schema(description = "Данные для регистрации пользователя")
 public class Register {
     @NotBlank
-    @Size(min = 4, max = 32)
-    @Schema(description = "логин", minLength = 4, maxLength = 32)
+    @Size(min = AppConstants.USERNAME_MIN, max = AppConstants.USERNAME_MAX)
+    @Schema(description = "логин", minLength = AppConstants.USERNAME_MIN, maxLength = AppConstants.USERNAME_MAX)
     private String username;
 
     @NotBlank
-    @Size(min = 8, max = 16)
-    @Schema(description = "пароль", minLength = 8, maxLength = 16)
+    @Size(min = AppConstants.PASSWORD_MIN, max = AppConstants.PASSWORD_MAX)
+    @Schema(description = "пароль", minLength = AppConstants.PASSWORD_MIN, maxLength = AppConstants.PASSWORD_MAX)
     private String password;
 
     @NotBlank
-    @Size(min = 2, max = 16)
-    @Schema(description = "имя пользователя", minLength = 2, maxLength = 16)
+    @Size(min = AppConstants.NAME_MIN, max = AppConstants.NAME_MAX)
+    @Schema(description = "имя пользователя", minLength = AppConstants.NAME_MIN, maxLength = AppConstants.NAME_MAX)
     private String firstName;
 
     @NotBlank
-    @Size(min = 2, max = 16)
-    @Schema(description = "фамилия пользователя", minLength = 2, maxLength = 16)
+    @Size(min = AppConstants.NAME_MIN, max = AppConstants.NAME_MAX)
+    @Schema(description = "фамилия пользователя", minLength = AppConstants.NAME_MIN, maxLength = AppConstants.NAME_MAX)
     private String lastName;
 
     @NotBlank
-    @Pattern(regexp = "\\+7\\s?\\(?\\d{3}\\)?\\s?\\d{3}-?\\d{2}-?\\d{2}")
-    @Schema(description = "телефон пользователя", pattern = "\\+7\\s?\\(?\\d{3}\\)?\\s?\\d{3}-?\\d{2}-?\\d{2}")
+    @Pattern(regexp = AppConstants.PHONE_PATTERN)
+    @Schema(description = "телефон пользователя", pattern = AppConstants.PHONE_PATTERN)
     private String phone;
 
-    @Schema(description = "роль пользователя")
+    @Schema(description = AppConstants.ROLE_PREFIX)
     private Role role;
 }

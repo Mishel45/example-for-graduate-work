@@ -3,13 +3,10 @@ package ru.skypro.homework.entity;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import ru.skypro.homework.constant.AppConstants;
 
 import javax.persistence.*;
-import javax.validation.constraints.Max;
-import javax.validation.constraints.Min;
-import javax.validation.constraints.NotBlank;
-import javax.validation.constraints.NotNull;
-import javax.validation.constraints.Size;
+import javax.validation.constraints.*;
 import java.util.Objects;
 
 @Entity
@@ -24,19 +21,19 @@ public class AdEntity {
     private Integer id;
 
     @NotBlank
-    @Size(min = 4, max = 32)
-    @Column(nullable = false, length = 32)
+    @Size(min = AppConstants.TITLE_MIN, max = AppConstants.TITLE_MAX)
+    @Column(nullable = false, length = AppConstants.TITLE_MAX)
     private String title;
 
     @NotNull
-    @Min(0)
-    @Max(10000000)
+    @Min(AppConstants.PRICE_MIN)
+    @Max(AppConstants.PRICE_MAX)
     @Column(nullable = false)
     private Integer price;
 
     @NotBlank
-    @Size(min = 8, max = 64)
-    @Column(nullable = false, length = 64)
+    @Size(min = AppConstants.DESCRIPTION_MIN, max = AppConstants.DESCRIPTION_MAX)
+    @Column(nullable = false, length = AppConstants.DESCRIPTION_MAX)
     private String description;
 
     private String image;
@@ -48,9 +45,9 @@ public class AdEntity {
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        AdEntity adEntity = (AdEntity) o;
-        return Objects.equals(id, adEntity.id);
+        if (!(o instanceof AdEntity)) return false;
+        AdEntity that = (AdEntity) o;
+        return id != null && Objects.equals(id, that.getId());
     }
 
     @Override

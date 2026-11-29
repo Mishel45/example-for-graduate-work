@@ -13,13 +13,16 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
+import ru.skypro.homework.constant.AppConstants;
 import ru.skypro.homework.dto.NewPassword;
 import ru.skypro.homework.dto.UpdateUser;
 import ru.skypro.homework.dto.User;
 import ru.skypro.homework.service.UserService;
 
+import javax.validation.Valid;
+
 @Slf4j
-@CrossOrigin(value = UserController.FRONTEND_URL)
+@CrossOrigin(value = AppConstants.FRONTEND_URL)
 @RestController
 @RequestMapping("/users")
 @RequiredArgsConstructor
@@ -37,7 +40,7 @@ public class UserController {
             @ApiResponse(responseCode = "403", description = "Forbidden")
     })
     @PostMapping("/set_password")
-    public ResponseEntity<Void> setPassword(@RequestBody NewPassword newPassword) {
+    public ResponseEntity<Void> setPassword(@Valid @RequestBody NewPassword newPassword) {
         userService.setPassword(newPassword);
         return ResponseEntity.ok().build();
     }
@@ -62,7 +65,7 @@ public class UserController {
             @ApiResponse(responseCode = "401", description = "Unauthorized")
     })
     @PatchMapping("/me")
-    public ResponseEntity<UpdateUser> updateUser(@RequestBody UpdateUser updateUser,
+    public ResponseEntity<UpdateUser> updateUser(@Valid @RequestBody UpdateUser updateUser,
                                                  Authentication authentication) {
         return ResponseEntity.ok(userService.updateUser(updateUser, authentication));
     }

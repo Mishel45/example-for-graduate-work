@@ -3,6 +3,7 @@ package ru.skypro.homework.entity;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import ru.skypro.homework.constant.AppConstants;
 import ru.skypro.homework.dto.Role;
 
 import javax.persistence.*;
@@ -32,17 +33,17 @@ public class UserEntity {
     private String password;
 
     @NotBlank
-    @Size(min = 2, max = 16)
-    @Column(name = "first_name", nullable = false, length = 16)
+    @Size(min = AppConstants.NAME_MIN, max = AppConstants.NAME_MAX)
+    @Column(name = "first_name", nullable = false, length = AppConstants.NAME_MAX)
     private String firstName;
 
     @NotBlank
-    @Size(min = 2, max = 16)
-    @Column(name = "last_name", nullable = false, length = 16)
+    @Size(min = AppConstants.NAME_MIN, max = AppConstants.NAME_MAX)
+    @Column(name = "last_name", nullable = false, length = AppConstants.NAME_MAX)
     private String lastName;
 
     @NotBlank
-    @Pattern(regexp = "\\+7\\s?\\(?\\d{3}\\)?\\s?\\d{3}-?\\d{2}-?\\d{2}")
+    @Pattern(regexp = AppConstants.PHONE_PATTERN)
     @Column(nullable = false, length = 20)
     private String phone;
 
@@ -55,9 +56,9 @@ public class UserEntity {
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
+        if (!(o instanceof UserEntity)) return false;
         UserEntity that = (UserEntity) o;
-        return Objects.equals(id, that.id);
+        return id != null && Objects.equals(id, that.getId());
     }
 
     @Override
