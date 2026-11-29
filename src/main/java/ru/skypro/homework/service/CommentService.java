@@ -5,6 +5,7 @@ import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import ru.skypro.homework.constant.AppConstants;
 import ru.skypro.homework.dto.Comment;
 import ru.skypro.homework.dto.Comments;
 import ru.skypro.homework.dto.CreateOrUpdateComment;
@@ -77,9 +78,10 @@ public class CommentService {
     }
 
     private void checkAccess(CommentEntity comment, Authentication authentication) {
+        boolean isAdmin = authentication.getAuthorities().stream()
+                .anyMatch(auth -> auth.getAuthority().equals(AppConstants.ROLE_PREFIX + Role.ADMIN.name()));
         UserEntity currentUser = userService.getUserEntityByEmail(authentication.getName());
-        boolean isAdmin = currentUser.getRole() == Role.ADMIN;
-        boolean isAuthor = comment.getAuthor().equals(currentUser);
+        boolean isAuthor = comment.getAuthor().getId().equals(currentUser.getId());
         if (!isAdmin && !isAuthor) {
             throw new AccessDeniedException("Недостаточно прав для изменения или удаления комментария");
         }

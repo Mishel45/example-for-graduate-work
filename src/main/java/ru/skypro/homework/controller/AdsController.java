@@ -15,14 +15,17 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
+import ru.skypro.homework.constant.AppConstants;
 import ru.skypro.homework.dto.Ad;
 import ru.skypro.homework.dto.Ads;
 import ru.skypro.homework.dto.CreateOrUpdateAd;
 import ru.skypro.homework.dto.ExtendedAd;
 import ru.skypro.homework.service.AdService;
 
+import javax.validation.Valid;
+
 @Slf4j
-@CrossOrigin(value = UserController.FRONTEND_URL)
+@CrossOrigin(value = AppConstants.FRONTEND_URL)
 @RestController
 @RequestMapping("/ads")
 @RequiredArgsConstructor
@@ -48,8 +51,8 @@ public class AdsController {
             @ApiResponse(responseCode = "401", description = "Unauthorized")
     })
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public ResponseEntity<Ad> addAd(@RequestPart("properties") CreateOrUpdateAd properties,
-                                    @RequestPart("image") MultipartFile image,
+    public ResponseEntity<Ad> addAd(@Valid @RequestPart("properties") CreateOrUpdateAd properties,
+                                    @Valid @RequestPart("image") MultipartFile image,
                                     Authentication authentication) {
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(adService.addAd(properties, image, authentication));
@@ -93,7 +96,7 @@ public class AdsController {
     })
     @PatchMapping("/{id}")
     public ResponseEntity<Ad> updateAds(@PathVariable Integer id,
-                                        @RequestBody CreateOrUpdateAd ad,
+                                        @Valid @RequestBody CreateOrUpdateAd ad,
                                         Authentication authentication) {
         return ResponseEntity.ok(adService.updateAd(id, ad, authentication));
     }

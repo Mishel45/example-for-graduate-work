@@ -12,13 +12,16 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
+import ru.skypro.homework.constant.AppConstants;
 import ru.skypro.homework.dto.Comment;
 import ru.skypro.homework.dto.Comments;
 import ru.skypro.homework.dto.CreateOrUpdateComment;
 import ru.skypro.homework.service.CommentService;
 
+import javax.validation.Valid;
+
 @Slf4j
-@CrossOrigin(value = UserController.FRONTEND_URL)
+@CrossOrigin(value = AppConstants.FRONTEND_URL)
 @RestController
 @RequestMapping("/ads")
 @RequiredArgsConstructor
@@ -50,7 +53,7 @@ public class CommentController {
     })
     @PostMapping("/{id}/comments")
     public ResponseEntity<Comment> addComment(@PathVariable Integer id,
-                                              @RequestBody CreateOrUpdateComment comment,
+                                              @Valid @RequestBody CreateOrUpdateComment comment,
                                               Authentication authentication) {
         return ResponseEntity.ok(commentService.addComment(id, comment, authentication));
     }
@@ -82,7 +85,7 @@ public class CommentController {
     @PatchMapping("/{adId}/comments/{commentId}")
     public ResponseEntity<Comment> updateComment(@PathVariable Integer adId,
                                                  @PathVariable Integer commentId,
-                                                 @RequestBody CreateOrUpdateComment comment,
+                                                 @Valid @RequestBody CreateOrUpdateComment comment,
                                                  Authentication authentication) {
         return ResponseEntity.ok(commentService.updateComment(adId, commentId, comment, authentication));
     }

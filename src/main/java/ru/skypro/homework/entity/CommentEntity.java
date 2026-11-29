@@ -3,6 +3,7 @@ package ru.skypro.homework.entity;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import ru.skypro.homework.constant.AppConstants;
 
 import javax.persistence.*;
 import javax.validation.constraints.NotBlank;
@@ -22,8 +23,8 @@ public class CommentEntity {
     private Integer id;
 
     @NotBlank
-    @Size(min = 8, max = 64)
-    @Column(nullable = false, length = 64)
+    @Size(min = AppConstants.COMMENT_MIN, max = AppConstants.COMMENT_MAX)
+    @Column(nullable = false, length = AppConstants.COMMENT_MAX)
     private String text;
 
     @NotNull
@@ -41,9 +42,9 @@ public class CommentEntity {
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
+        if (!(o instanceof CommentEntity)) return false;
         CommentEntity that = (CommentEntity) o;
-        return Objects.equals(id, that.id);
+        return id != null && Objects.equals(id, that.getId());
     }
 
     @Override
