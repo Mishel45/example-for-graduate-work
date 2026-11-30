@@ -17,6 +17,7 @@ import ru.skypro.homework.constant.AppConstants;
 import ru.skypro.homework.dto.NewPassword;
 import ru.skypro.homework.dto.UpdateUser;
 import ru.skypro.homework.dto.User;
+import ru.skypro.homework.service.ImageService;
 import ru.skypro.homework.service.UserService;
 
 import javax.validation.Valid;
@@ -32,6 +33,7 @@ public class UserController {
     public static final String FRONTEND_URL = "http://localhost:3000";
 
     private final UserService userService;
+    private ImageService ImageService;
 
     @Operation(summary = "Обновление пароля")
     @ApiResponses({
@@ -80,5 +82,16 @@ public class UserController {
                                                 Authentication authentication) {
         userService.updateUserImage(image, authentication);
         return ResponseEntity.ok().build();
+    }
+
+    @Operation(summary = "Получение аватара пользователя")
+    @GetMapping(value = "/image/{fileName}", produces = {
+            MediaType.IMAGE_PNG_VALUE,
+            MediaType.IMAGE_JPEG_VALUE,
+            MediaType.IMAGE_GIF_VALUE,
+            "image/*"
+    })
+    public ResponseEntity<byte[]> getUserImage(@PathVariable String fileName) {
+        return ResponseEntity.ok(ImageService.loadImage(fileName));
     }
 }
