@@ -130,6 +130,7 @@ public class AdsController {
                                               Authentication authentication) {
         return ResponseEntity.ok(adService.updateImage(id, image, authentication));
     }
+
     @Operation(summary = "Получение картинки объявления")
     @GetMapping(value = "/image/{fileName}", produces = {
             MediaType.IMAGE_PNG_VALUE,

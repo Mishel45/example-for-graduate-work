@@ -5,7 +5,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 import ru.skypro.homework.exception.ResourceNotFoundException;
 
-import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -17,10 +16,10 @@ public class ImageService {
     @Value("${path.to.images.folder}")
     private String imagesDir;
 
-    public String saveImage (MultipartFile file, String prefix) {
+    public String saveImage(MultipartFile file, String prefix) {
         try {
             Path uploadPath = Paths.get(imagesDir);
-            if (!Files.exists(uploadPath)){
+            if (!Files.exists(uploadPath)) {
                 Files.createDirectories(uploadPath);
             }
             String originalName = file.getOriginalFilename();
