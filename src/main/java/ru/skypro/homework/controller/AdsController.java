@@ -21,6 +21,7 @@ import ru.skypro.homework.dto.Ads;
 import ru.skypro.homework.dto.CreateOrUpdateAd;
 import ru.skypro.homework.dto.ExtendedAd;
 import ru.skypro.homework.service.AdService;
+import ru.skypro.homework.service.ImageService;
 
 import javax.validation.Valid;
 
@@ -33,6 +34,7 @@ import javax.validation.Valid;
 public class AdsController {
 
     private final AdService adService;
+    private ImageService imageService;
 
     @Operation(summary = "Получение всех объявлений")
     @ApiResponse(responseCode = "200", description = "OK",
@@ -127,5 +129,16 @@ public class AdsController {
                                               @RequestParam("image") MultipartFile image,
                                               Authentication authentication) {
         return ResponseEntity.ok(adService.updateImage(id, image, authentication));
+    }
+
+    @Operation(summary = "Получение картинки объявления")
+    @GetMapping(value = "/image/{fileName}", produces = {
+            MediaType.IMAGE_PNG_VALUE,
+            MediaType.IMAGE_JPEG_VALUE,
+            MediaType.IMAGE_GIF_VALUE,
+            "image/*"
+    })
+    public ResponseEntity<byte[]> getAdImage(@PathVariable String fileName) {
+        return ResponseEntity.ok(imageService.loadImage(fileName));
     }
 }
