@@ -34,7 +34,7 @@ import javax.validation.Valid;
 public class AdsController {
 
     private final AdService adService;
-    private ImageService imageService;
+    private final ImageService imageService;
 
     @Operation(summary = "Получение всех объявлений")
     @ApiResponse(responseCode = "200", description = "OK",

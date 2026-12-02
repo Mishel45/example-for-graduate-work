@@ -33,7 +33,7 @@ public class UserController {
     public static final String FRONTEND_URL = "http://localhost:3000";
 
     private final UserService userService;
-    private ImageService ImageService;
+    private final ImageService imageService;
 
     @Operation(summary = "Обновление пароля")
     @ApiResponses({
@@ -92,6 +92,6 @@ public class UserController {
             "image/*"
     })
     public ResponseEntity<byte[]> getUserImage(@PathVariable String fileName) {
-        return ResponseEntity.ok(ImageService.loadImage(fileName));
+        return ResponseEntity.ok(imageService.loadImage(fileName));
     }
 }
