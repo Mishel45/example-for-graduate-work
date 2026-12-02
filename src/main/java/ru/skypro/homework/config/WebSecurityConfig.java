@@ -61,7 +61,7 @@ public class WebSecurityConfig {
                         .accessDeniedHandler((request, response, accessDeniedException) ->
                                 response.setStatus(HttpStatus.FORBIDDEN.value()))
                         .authenticationEntryPoint((request, response, authException) ->
-                                response.setStatus(HttpStatus.FORBIDDEN.value())))
+                                response.setStatus(HttpStatus.UNAUTHORIZED.value())))
                 .cors()
                 .and()
                 .httpBasic(withDefaults());
