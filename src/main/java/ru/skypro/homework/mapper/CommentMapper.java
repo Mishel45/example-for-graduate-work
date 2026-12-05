@@ -8,6 +8,9 @@ import ru.skypro.homework.entity.CommentEntity;
 
 import java.util.List;
 
+/**
+ * MapStruct-маппер для преобразования между {@link CommentEntity} и DTO комментариев.
+ */
 @Mapper(componentModel = "spring")
 public interface CommentMapper {
 

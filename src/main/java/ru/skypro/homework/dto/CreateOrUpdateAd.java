@@ -6,6 +6,9 @@ import ru.skypro.homework.constant.AppConstants;
 
 import javax.validation.constraints.*;
 
+/**
+ * DTO для создания нового или редактирования существующего объявления.
+ */
 @Data
 @Schema(description = "Создание или обновление объявления")
 public class CreateOrUpdateAd {

@@ -5,6 +5,9 @@ import ru.skypro.homework.entity.AdEntity;
 
 import java.util.List;
 
+/**
+ * Spring Data JPA репозиторий для работы с объявлениями.
+ */
 public interface AdRepository extends JpaRepository<AdEntity, Integer> {
     List<AdEntity> findAllByAuthorId(Integer authorId);
 }

@@ -6,6 +6,9 @@ import lombok.Data;
 import java.util.Collections;
 import java.util.List;
 
+/**
+ * DTO-обёртка для возврата списка объявлений и их общего количества.
+ */
 @Data
 @Schema(description = "Список объявлений")
 public class Ads {

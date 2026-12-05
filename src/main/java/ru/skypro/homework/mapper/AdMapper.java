@@ -10,6 +10,9 @@ import ru.skypro.homework.entity.AdEntity;
 
 import java.util.List;
 
+/**
+ * MapStruct-маппер для преобразования между {@link AdEntity} и DTO объявлений.
+ */
 @Mapper(componentModel = "spring")
 public interface AdMapper {
 

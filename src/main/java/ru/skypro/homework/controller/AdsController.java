@@ -25,6 +25,10 @@ import ru.skypro.homework.service.ImageService;
 
 import javax.validation.Valid;
 
+/**
+ * REST-контроллер для операций с объявлениями и их изображениями.
+ */
+
 @Slf4j
 @CrossOrigin(value = AppConstants.FRONTEND_URL)
 @RestController

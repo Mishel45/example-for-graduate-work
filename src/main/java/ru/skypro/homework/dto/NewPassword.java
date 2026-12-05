@@ -7,6 +7,9 @@ import ru.skypro.homework.constant.AppConstants;
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.Size;
 
+/**
+ * DTO для смены пароля пользователя.
+ */
 @Data
 @Schema(description = "Смена пароля пользователя")
 public class NewPassword {

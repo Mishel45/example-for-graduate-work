@@ -11,6 +11,10 @@ import org.springframework.web.multipart.MaxUploadSizeExceededException;
 
 import javax.validation.ConstraintViolationException;
 
+/**
+ * Глобальный обработчик исключений, преобразующий ошибки приложения в HTTP-статусы.
+ */
+
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 

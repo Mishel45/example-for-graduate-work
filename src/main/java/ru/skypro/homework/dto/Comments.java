@@ -6,6 +6,9 @@ import lombok.Data;
 import java.util.Collections;
 import java.util.List;
 
+/**
+ * DTO-обёртка для возврата списка комментариев и их общего количества.
+ */
 @Data
 @Schema(description = "Список комментариев")
 public class Comments {

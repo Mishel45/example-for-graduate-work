@@ -20,6 +20,10 @@ import ru.skypro.homework.repository.CommentRepository;
 import java.time.Instant;
 import java.util.List;
 
+/**
+ * Сервис для управления комментариями к объявлениям.
+ */
+
 @Service
 @RequiredArgsConstructor
 public class CommentService {
@@ -28,6 +32,13 @@ public class CommentService {
     private final CommentMapper commentMapper;
     private final AdService adService;
     private final UserService userService;
+
+    /**
+     * Возвращает список всех комментариев к указанному объявлению.
+     *
+     * @param adId идентификатор объявления
+     * @return обёртка {@link Comments} с количеством и списком комментариев
+     */
 
     @Transactional(readOnly = true)
     public Comments getComments(Integer adId) {
@@ -38,6 +49,15 @@ public class CommentService {
         comments.setResults(commentList);
         return comments;
     }
+
+    /**
+     * Добавляет новый комментарий к объявлению от имени текущего пользователя.
+     *
+     * @param adId           идентификатор объявления
+     * @param dto            DTO с текстом комментария
+     * @param authentication данные аутентификации автора комментария
+     * @return созданный комментарий в формате {@link Comment}
+     */
 
     @Transactional
     public Comment addComment(Integer adId, CreateOrUpdateComment dto, Authentication authentication) {
@@ -52,12 +72,30 @@ public class CommentService {
         return commentMapper.toDto(commentRepository.save(comment));
     }
 
+    /**
+     * Удаляет комментарий при наличии прав автора комментария или администратора.
+     *
+     * @param adId           идентификатор объявления
+     * @param commentId      идентификатор комментария
+     * @param authentication данные аутентификации текущего пользователя
+     */
+
     @Transactional
     public void deleteComment(Integer adId, Integer commentId, Authentication authentication) {
         CommentEntity comment = getCommentEntity(adId, commentId);
         checkAccess(comment, authentication);
         commentRepository.delete(comment);
     }
+
+    /**
+     * Изменяет текст комментария при наличии прав автора комментария или администратора.
+     *
+     * @param adId           идентификатор объявления
+     * @param commentId      идентификатор комментария
+     * @param dto            DTO с обновлённым текстом комментария
+     * @param authentication данные аутентификации текущего пользователя
+     * @return обновлённый комментарий в формате {@link Comment}
+     */
 
     @Transactional
     public Comment updateComment(Integer adId, Integer commentId, CreateOrUpdateComment dto, Authentication authentication) {

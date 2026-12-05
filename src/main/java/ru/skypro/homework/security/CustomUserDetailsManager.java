@@ -14,6 +14,10 @@ import ru.skypro.homework.repository.UserRepository;
 
 import javax.sql.DataSource;
 
+/**
+ * Менеджер пользователей Spring Security, работающий с базой данных через {@link UserRepository}.
+ */
+
 @Service
 @RequiredArgsConstructor
 public class CustomUserDetailsManager implements UserDetailsManager {

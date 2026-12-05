@@ -8,6 +8,9 @@ import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.Pattern;
 import javax.validation.constraints.Size;
 
+/**
+ * DTO с данными для регистрации нового пользователя.
+ */
 @Data
 @Schema(description = "Данные для регистрации пользователя")
 public class Register {

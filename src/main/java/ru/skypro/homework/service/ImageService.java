@@ -11,10 +11,21 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.UUID;
 
+/**
+ * Сервис для сохранения, чтения и удаления файлов изображений в файловой системе.
+ */
 @Service
 public class ImageService {
     @Value("${path.to.images.folder}")
     private String imagesDir;
+
+    /**
+     * Сохраняет загруженный файл изображения на диск с уникальным именем.
+     *
+     * @param file   файл изображения из HTTP-запроса
+     * @param prefix префикс имени файла (например, идентификатор пользователя или объявления)
+     * @return имя сохранённого файла на диске
+     */
 
     public String saveImage(MultipartFile file, String prefix) {
         try {
@@ -34,6 +45,13 @@ public class ImageService {
         }
     }
 
+    /**
+     * Загружает байты изображения с диска по имени файла.
+     *
+     * @param fileName имя файла изображения
+     * @return массив байтов изображения
+     */
+
     public byte[] loadImage(String fileName) {
         try {
             Path filePath = Paths.get(imagesDir).resolve(fileName);
@@ -45,6 +63,12 @@ public class ImageService {
             throw new RuntimeException("Ошибка при чтении изображения", e);
         }
     }
+
+    /**
+     * Удаляет файл изображения с диска по его относительной URL-ссылке, если файл существует.
+     *
+     * @param imageUrl относительный URL изображения (например, {@code /ads/image/file.jpg})
+     */
 
     public void deleteImageIfExists(String imageUrl) {
         if (imageUrl == null || imageUrl.isBlank()) {

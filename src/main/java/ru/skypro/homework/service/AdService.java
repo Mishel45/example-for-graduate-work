@@ -17,6 +17,9 @@ import ru.skypro.homework.repository.AdRepository;
 import java.io.IOException;
 import java.util.List;
 
+/**
+ * Сервис для управления объявлениями: создание, получение, обновление, удаление и работа с изображениями.
+ */
 @Service
 @RequiredArgsConstructor
 public class AdService {
@@ -26,6 +29,11 @@ public class AdService {
     private final UserService userService;
     private final ImageService imageService;
 
+    /**
+     * Возвращает список всех объявлений в системе.
+     *
+     * @return объект {@link Ads} с общим количеством и списком объявлений
+     */
     @Transactional(readOnly = true)
     public Ads getAllAds() {
         List<Ad> adsList = adMapper.toDtoList(adRepository.findAll());
@@ -35,6 +43,14 @@ public class AdService {
         return ads;
     }
 
+    /**
+     * Создаёт новое объявление и сохраняет его изображение на диск.
+     *
+     * @param properties     данные нового объявления
+     * @param image          файл изображения объявления
+     * @param authentication данные текущего авторизованного пользователя
+     * @return созданное объявление в формате {@link Ad}
+     */
     @Transactional
     public Ad addAd(CreateOrUpdateAd properties, MultipartFile image, Authentication authentication) {
         UserEntity author = userService.getUserEntityByEmail(authentication.getName());
@@ -49,11 +65,25 @@ public class AdService {
         return adMapper.toDto(savedAd);
     }
 
+    /**
+     * Возвращает подробную информацию об объявлении по его идентификатору.
+     *
+     * @param id идентификатор объявления
+     * @return расширенное DTO {@link ExtendedAd}
+     */
+
     @Transactional(readOnly = true)
     public ExtendedAd getAdById(Integer id) {
         AdEntity ad = getAdEntityById(id);
         return adMapper.toExtendedDto(ad);
     }
+
+    /**
+     * Удаляет объявление и связанное с ним изображение при наличии прав автора или администратора.
+     *
+     * @param id             идентификатор объявления
+     * @param authentication данные аутентификации текущего пользователя
+     */
 
     @Transactional
     public void removeAd(Integer id, Authentication authentication) {
@@ -63,6 +93,15 @@ public class AdService {
         adRepository.delete(ad);
     }
 
+    /**
+     * Обновляет текстовые данные объявления при наличии прав автора или администратора.
+     *
+     * @param id             идентификатор объявления
+     * @param dto            DTO с новыми данными объявления
+     * @param authentication данные аутентификации текущего пользователя
+     * @return обновлённое объявление в формате {@link Ad}
+     */
+
     @Transactional
     public Ad updateAd(Integer id, CreateOrUpdateAd dto, Authentication authentication) {
         AdEntity ad = getAdEntityById(id);
@@ -70,6 +109,13 @@ public class AdService {
         adMapper.updateEntityFromDto(dto, ad);
         return adMapper.toDto(adRepository.save(ad));
     }
+
+    /**
+     * Возвращает список объявлений, созданных текущим авторизованным пользователем.
+     *
+     * @param authentication данные аутентификации текущего пользователя
+     * @return обёртка {@link Ads} со списком объявлений пользователя
+     */
 
     @Transactional(readOnly = true)
     public Ads getMyAds(Authentication authentication) {
@@ -80,6 +126,15 @@ public class AdService {
         ads.setResults(adsList);
         return ads;
     }
+
+    /**
+     * Обновляет фотографию объявления при наличии прав автора или администратора.
+     *
+     * @param id             идентификатор объявления
+     * @param image          новый файл изображения
+     * @param authentication данные аутентификации текущего пользователя
+     * @return массив байтов сохранённого изображения
+     */
 
     @Transactional
     public byte[] updateImage(Integer id, MultipartFile image, Authentication authentication) {
@@ -96,6 +151,13 @@ public class AdService {
             throw new RuntimeException("Ошибка при обновлении изображения объявления", e);
         }
     }
+
+    /**
+     * Находит сущность объявления по идентификатору или выбрасывает исключение, если оно не найдено.
+     *
+     * @param id идентификатор объявления
+     * @return сущность {@link AdEntity}
+     */
 
     public AdEntity getAdEntityById(Integer id) {
         return adRepository.findById(id)

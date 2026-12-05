@@ -20,6 +20,10 @@ import ru.skypro.homework.service.CommentService;
 
 import javax.validation.Valid;
 
+/**
+ * REST-контроллер для управления комментариями к объявлениям.
+ */
+
 @Slf4j
 @CrossOrigin(value = AppConstants.FRONTEND_URL)
 @RestController
