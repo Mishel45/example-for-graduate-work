@@ -7,6 +7,9 @@ import ru.skypro.homework.constant.AppConstants;
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.Size;
 
+/**
+ * DTO с учётными данными для входа пользователя.
+ */
 @Data
 @Schema(description = "Данные для авторизации пользователя")
 public class Login {

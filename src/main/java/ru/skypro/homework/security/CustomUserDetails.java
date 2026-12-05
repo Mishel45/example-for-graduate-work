@@ -10,6 +10,10 @@ import ru.skypro.homework.entity.UserEntity;
 import java.util.Collection;
 import java.util.Collections;
 
+/**
+ * Адаптер сущности {@link UserEntity} для интеграции со Spring Security.
+ */
+
 @RequiredArgsConstructor
 public class CustomUserDetails implements UserDetails {
 

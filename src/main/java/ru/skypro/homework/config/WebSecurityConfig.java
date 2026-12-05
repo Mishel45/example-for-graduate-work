@@ -16,6 +16,10 @@ import javax.sql.DataSource;
 
 import static org.springframework.security.config.Customizer.withDefaults;
 
+/**
+ * Конфигурация Spring Security: правила доступа к эндпоинтам, CORS и шифрование паролей.
+ */
+
 @Configuration
 @EnableGlobalMethodSecurity(prePostEnabled = true)
 @RequiredArgsConstructor

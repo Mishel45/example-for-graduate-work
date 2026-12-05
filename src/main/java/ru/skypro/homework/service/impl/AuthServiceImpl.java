@@ -15,6 +15,9 @@ import ru.skypro.homework.service.AuthService;
 
 import java.util.Optional;
 
+/**
+ * Реализация сервиса аутентификации и регистрации пользователей.
+ */
 @Service
 @RequiredArgsConstructor
 public class AuthServiceImpl implements AuthService {
@@ -22,6 +25,14 @@ public class AuthServiceImpl implements AuthService {
     private final CustomUserDetailsManager manager;
     private final PasswordEncoder encoder;
     private final UserMapper userMapper;
+
+    /**
+     * Проверяет учётные данные пользователя при входе в систему.
+     *
+     * @param userName логин (email) пользователя
+     * @param password пароль пользователя в открытом виде
+     * @return {@code true}, если пользователь существует и пароль верный, иначе {@code false}
+     */
 
     @Override
     public boolean login(String userName, String password) {
@@ -31,6 +42,13 @@ public class AuthServiceImpl implements AuthService {
         UserDetails userDetails = manager.loadUserByUsername(userName);
         return encoder.matches(password, userDetails.getPassword());
     }
+
+    /**
+     * Регистрирует нового пользователя в системе с шифрованием пароля.
+     *
+     * @param register DTO с данными для регистрации
+     * @return {@code true}, если регистрация прошла успешно, или {@code false}, если логин уже занят
+     */
 
     @Override
     @Transactional

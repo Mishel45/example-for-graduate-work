@@ -9,6 +9,9 @@ import javax.persistence.*;
 import javax.validation.constraints.*;
 import java.util.Objects;
 
+/**
+ * JPA-сущность объявления, отображаемая на таблицу {@code ads}.
+ */
 @Entity
 @Table(name = "ads")
 @Getter

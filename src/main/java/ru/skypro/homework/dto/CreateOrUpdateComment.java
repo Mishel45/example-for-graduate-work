@@ -7,6 +7,9 @@ import ru.skypro.homework.constant.AppConstants;
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.Size;
 
+/**
+ * DTO для создания или редактирования комментария.
+ */
 @Data
 @Schema(description = "Создание или обновление комментария")
 public class CreateOrUpdateComment {

@@ -1,5 +1,8 @@
 package ru.skypro.homework.constant;
 
+/**
+ * Утилитарный класс с общими константами приложения и ограничениями валидации.
+ */
 public final class AppConstants {
 
     public static final String FRONTEND_URL = "http://localhost:3000";

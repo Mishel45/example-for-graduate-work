@@ -11,6 +11,9 @@ import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
 import java.util.Objects;
 
+/**
+ * JPA-сущность комментария, отображаемая на таблицу {@code comments}.
+ */
 @Entity
 @Table(name = "comments")
 @Getter

@@ -22,6 +22,10 @@ import ru.skypro.homework.service.UserService;
 
 import javax.validation.Valid;
 
+/**
+ * REST-контроллер для управления профилем, паролем и аватаром пользователя.
+ */
+
 @Slf4j
 @CrossOrigin(value = AppConstants.FRONTEND_URL)
 @RestController

@@ -5,6 +5,9 @@ import ru.skypro.homework.entity.CommentEntity;
 
 import java.util.List;
 
+/**
+ * Spring Data JPA репозиторий для работы с комментариями.
+ */
 public interface CommentRepository extends JpaRepository<CommentEntity, Integer> {
     List<CommentEntity> findAllByAdId(Integer adId);
 }

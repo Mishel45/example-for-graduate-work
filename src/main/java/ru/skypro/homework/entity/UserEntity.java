@@ -12,6 +12,9 @@ import javax.validation.constraints.Pattern;
 import javax.validation.constraints.Size;
 import java.util.Objects;
 
+/**
+ * JPA-сущность пользователя, отображаемая на таблицу {@code users}.
+ */
 @Entity
 @Table(name = "users")
 @Getter

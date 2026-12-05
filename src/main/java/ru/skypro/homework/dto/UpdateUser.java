@@ -8,6 +8,9 @@ import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.Pattern;
 import javax.validation.constraints.Size;
 
+/**
+ * DTO для обновления контактных данных пользователя.
+ */
 @Data
 @Schema(description = "Обновление информации о пользователе")
 public class UpdateUser {
